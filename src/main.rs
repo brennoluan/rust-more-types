@@ -27,8 +27,6 @@ fn main() {
 
     println!("É fim de semana? {}", eh_fim_de_semana(DiaDaSemana::Quarta));
 
-    let dia: DiaDaSemana = DiaDaSemana::Sexta;
-
     cores();
 }
 
@@ -42,6 +40,7 @@ fn matriz() {
     }
 }
 
+#[allow(dead_code)]
 enum DiaDaSemana {
     Domingo,
     Segunda,
@@ -59,23 +58,41 @@ fn eh_fim_de_semana(dia_da_semana: DiaDaSemana) -> bool {
     }
 }
 
+#[allow(dead_code)]
 enum Color {
     Red,
     Green,
     Blue,
     RgbColor(u8, u8, u8),
+    CymkColor { c: u8, y: u8, m: u8, k: u8 },
 }
 
 fn cores() {
-    let cor = Color::RgbColor(0, 0, 0);
+    let cor = Color::RgbColor(12, 5, 32);
+
     println!(
         "Cor = {}",
         match cor {
             Color::Red => "Vermelho",
             Color::Green => "Verde",
             Color::Blue => "Azul",
-            Color::RgbColor(0, 0, 0) => "Preto",
-            Color::RgbColor(_, _, _) => "RGB Desconhecida",
+            Color::RgbColor(0, 0, 0)
+            | Color::CymkColor {
+                c: _,
+                y: _,
+                m: _,
+                k: 255,
+            } => "Preto",
+            Color::RgbColor(_, green, _) => {
+                println!("Valor do verde = {}", green);
+                "RGB Desconhecida"
+            }
+            Color::CymkColor {
+                c: _,
+                y: _,
+                m: _,
+                k: _,
+            } => "CYMK Desconhecida",
         }
     )
 }
