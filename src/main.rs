@@ -28,6 +28,8 @@ fn main() {
     println!("É fim de semana? {}", eh_fim_de_semana(DiaDaSemana::Quarta));
 
     let dia: DiaDaSemana = DiaDaSemana::Sexta;
+
+    cores();
 }
 
 fn matriz() {
@@ -49,9 +51,31 @@ enum DiaDaSemana {
     Sexta,
     Sabado,
 }
+
 fn eh_fim_de_semana(dia_da_semana: DiaDaSemana) -> bool {
     match dia_da_semana {
         DiaDaSemana::Domingo | DiaDaSemana::Sabado => true,
         _ => false,
     }
+}
+
+enum Color {
+    Red,
+    Green,
+    Blue,
+    RgbColor(u8, u8, u8),
+}
+
+fn cores() {
+    let cor = Color::RgbColor(0, 0, 0);
+    println!(
+        "Cor = {}",
+        match cor {
+            Color::Red => "Vermelho",
+            Color::Green => "Verde",
+            Color::Blue => "Azul",
+            Color::RgbColor(0, 0, 0) => "Preto",
+            Color::RgbColor(_, _, _) => "RGB Desconhecida",
+        }
+    )
 }
