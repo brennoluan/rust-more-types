@@ -32,6 +32,8 @@ fn main() {
     conteudo_opcional();
 
     vectors();
+
+    conta_corrente();
 }
 
 fn matriz() {
@@ -122,10 +124,69 @@ fn ler_arquivo(_caminho_arquivo: String) -> Option<String> {
 }
 
 fn vectors() {
-    let mut notas: Vec<f32> = vec![10.0, 8.8, 6.5]; //Vec::new();
+    let mut notas: Vec<f32> = Vec::with_capacity(4);
+    notas.push(10.0);
+    notas.push(8.0);
+    notas.push(6.5);
+
+    println!("Capacidade = {}", notas.capacity());
 
     println!("Notas = {:?}", notas);
 
     notas.push(6.8);
+    println!("Capacidade = {}", notas.capacity());
     println!("Notas = {:?}", notas);
+
+    println!("Nota 1 = {}", notas[0]);
+
+    println!(
+        "Nota 6 = {:?}",
+        match notas.get(7) {
+            Some(nota) => *nota,
+            None => 0.0,
+        }
+    );
+    /*
+    if let Some(nota) = notas.pop() {
+        println!("Nota removida = {}", nota);
+        println!("{:?}", notas);
+    }
+
+    while let Some(nota) = notas.pop() {
+        println!("Nota removida = {}", nota);
+    }*/
+
+    for nota in &notas {
+        println!("Nota = {}", nota);
+    }
+
+    println!("{:?}", notas);
+}
+
+struct Conta {
+    titular: Titular,
+    saldo: f64,
+}
+
+struct Titular {
+    nome: String,
+    sobrenome: String,
+}
+
+fn conta_corrente() {
+    let conta: Conta = Conta {
+        titular: Titular {
+            nome: String::from("Brenno"),
+            sobrenome: String::from("Luan"),
+        },
+        saldo: 100.0,
+    };
+
+    // let titular_conta: String = String::from("Brenno");
+    // let saldo_conta: f64 = 100.0;
+
+    println!(
+        "Titular da conta = {} {}, Saldo da conta = {}",
+        conta.titular.nome, conta.titular.sobrenome, conta.saldo
+    );
 }
