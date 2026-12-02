@@ -168,13 +168,19 @@ struct Conta {
     saldo: f64,
 }
 
+impl Conta {
+    fn sacar(&mut self, valor: f64) {
+        self.saldo -= valor;
+    }
+}
+
 struct Titular {
     nome: String,
     sobrenome: String,
 }
 
 fn conta_corrente() {
-    let conta: Conta = Conta {
+    let mut conta: Conta = Conta {
         titular: Titular {
             nome: String::from("Brenno"),
             sobrenome: String::from("Luan"),
@@ -184,6 +190,7 @@ fn conta_corrente() {
 
     // let titular_conta: String = String::from("Brenno");
     // let saldo_conta: f64 = 100.0;
+    conta.sacar(50.0);
 
     println!(
         "Titular da conta = {} {}, Saldo da conta = {}",
