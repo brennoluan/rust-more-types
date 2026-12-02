@@ -30,6 +30,8 @@ fn main() {
     cores();
 
     conteudo_opcional();
+
+    vectors();
 }
 
 fn matriz() {
@@ -117,4 +119,13 @@ fn conteudo_opcional() {
 fn ler_arquivo(_caminho_arquivo: String) -> Option<String> {
     Some(String::from("Conteúdo do arquivo"))
     //None
+}
+
+fn vectors() {
+    let mut notas: Vec<f32> = vec![10.0, 8.8, 6.5]; //Vec::new();
+
+    println!("Notas = {:?}", notas);
+
+    notas.push(6.8);
+    println!("Notas = {:?}", notas);
 }
