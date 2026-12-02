@@ -108,6 +108,10 @@ fn conteudo_opcional() {
     };
 
     println!("{:?}", conteudo_arquivo);
+
+    if let Some(conteudo) = conteudo_arquivo {
+        println!("Conteúdo do arquivo = {}", conteudo);
+    }
 }
 
 fn ler_arquivo(_caminho_arquivo: String) -> Option<String> {
