@@ -9,9 +9,49 @@ fn main() {
         nota1, nota2, nota3, nota4
     );*/
 
-    let notas: [f32; 4] = [10.0, 8.0, 9.5, 6.0];
-    println!(
+    //let notas: [f32; 4] = [10.0, 8.0, 9.5, 6.0];
+    let notas: [f32; 4] = [6.5; 4];
+    let inteiro: usize = 0;
+
+    println!("{}", notas[inteiro]);
+    /*println!(
         "Nota 1 = {}, Nota 2 = {}, Nota 3 = {}, Nota 4 = {}",
         notas[0], notas[1], notas[2], notas[3]
-    );
+    );*/
+
+    for idx in 0..notas.len() {
+        println!("Nota {} = {}", idx + 1, notas[idx]);
+    }
+
+    matriz();
+
+    println!("É fim de semana? {}", eh_fim_de_semana(DiaDaSemana::Quarta));
+
+    let dia: DiaDaSemana = DiaDaSemana::Sexta;
+}
+
+fn matriz() {
+    let matriz: [[f32; 3]; 2] = [[0.0, 1.2, 0.1], [1.3, 0.3, 1.4]];
+
+    for linha in matriz {
+        for item in linha {
+            println!("Item = {}", item);
+        }
+    }
+}
+
+enum DiaDaSemana {
+    Domingo,
+    Segunda,
+    Terca,
+    Quarta,
+    Quinta,
+    Sexta,
+    Sabado,
+}
+fn eh_fim_de_semana(dia_da_semana: DiaDaSemana) -> bool {
+    match dia_da_semana {
+        DiaDaSemana::Domingo | DiaDaSemana::Sabado => true,
+        _ => false,
+    }
 }
