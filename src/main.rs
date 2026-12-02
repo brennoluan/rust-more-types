@@ -28,6 +28,8 @@ fn main() {
     println!("É fim de semana? {}", eh_fim_de_semana(DiaDaSemana::Quarta));
 
     cores();
+
+    conteudo_opcional();
 }
 
 fn matriz() {
@@ -95,4 +97,20 @@ fn cores() {
             } => "CYMK Desconhecida",
         }
     )
+}
+
+fn conteudo_opcional() {
+    let conteudo_arquivo = ler_arquivo(String::from(""));
+
+    match &conteudo_arquivo {
+        Some(conteudo) => print!("{}", conteudo),
+        None => println!("Arquivo não existe"),
+    };
+
+    println!("{:?}", conteudo_arquivo);
+}
+
+fn ler_arquivo(_caminho_arquivo: String) -> Option<String> {
+    Some(String::from("Conteúdo do arquivo"))
+    //None
 }
